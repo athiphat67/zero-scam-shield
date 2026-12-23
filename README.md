@@ -5,7 +5,7 @@
 ![Finalist](https://img.shields.io/badge/NITMX_Fintech_Bootcamp_2026-Finalist_·_Top_15_of_306-success)
 ![Role](https://img.shields.io/badge/Role-Team_Lead-blue)
 ![LightGBM](https://img.shields.io/badge/LightGBM-02569B)
-![Tests](https://img.shields.io/badge/leakage_%26_pipeline_tests-48_passing-brightgreen)
+[![CI](https://github.com/athiphat67/zero-scam-shield/actions/workflows/ci.yml/badge.svg)](https://github.com/athiphat67/zero-scam-shield/actions/workflows/ci.yml)
 
 > **Context:** NITMX Fintech Bootcamp 2026, Track 1 (team of 5, Jun – Oct 2026). This is the **final-round detection prototype**. It runs entirely on **synthetic data** from its own simulator, so no bank data or personal data is included.
 
@@ -62,17 +62,21 @@ Full numbers: [`reports/G0_LAB_REPORT.md`](reports/G0_LAB_REPORT.md) (Thai).
 
 ## Run it
 
+Needs Python 3.12 or newer.
+
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 PYTHONPATH=src .venv/bin/python -m unittest discover -s tests          # 48 tests, ~25 s
 
 # Full pipeline: generate synthetic data → features → train → evaluate → report
 for m in 0 0.5 1; do PYTHONPATH=src .venv/bin/python -m tp.sim --seed 20261003 --mimicry $m --out data/processed/g0/m$m; done
-PYTHONPATH=src .venv/bin/python -m tp.dataset  data/processed/g0/m0
+for m in 0 0.5 1; do PYTHONPATH=src .venv/bin/python -m tp.dataset data/processed/g0/m$m; done   # ~3 min each
 PYTHONPATH=src .venv/bin/python -m tp.train    data/processed/g0/m0
-PYTHONPATH=src .venv/bin/python -m tp.evaluate data/processed/g0/m0 --mimicry data/processed/g0/m0.5 data/processed/g0/m1
+PYTHONPATH=src .venv/bin/python -m tp.evaluate data/processed/g0/m0 --mimicry data/processed/g0/m0.5 data/processed/g0/m1 --rerun "reproduce README"
 .venv/bin/python scripts/make_report.py
 ```
+
+The test split was opened once and its results are committed, so `tp.evaluate` refuses to run again without `--rerun "<reason>"`, which it logs in `docs/lab/PROTOCOL_DEVIATIONS.md`. The last three commands overwrite files in `artifacts/` and `reports/`.
 
 The data recipe and SHA-256 of every generated file are in [`data/SOURCES.md`](data/SOURCES.md). Trained models (`artifacts/models/`) and all metrics (`artifacts/*.json`) are committed.
 
