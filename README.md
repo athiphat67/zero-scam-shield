@@ -76,7 +76,7 @@ PYTHONPATH=src .venv/bin/python -m tp.evaluate data/processed/g0/m0 --mimicry da
 .venv/bin/python scripts/make_report.py
 ```
 
-The test split was opened once and its results are committed, so `tp.evaluate` refuses to run again without `--rerun "<reason>"`, which it logs in `docs/lab/PROTOCOL_DEVIATIONS.md`. The last three commands overwrite files in `artifacts/` and `reports/`.
+The test split was opened once and its results are committed, so `tp.evaluate` refuses to run again without `--rerun "<reason>"`, which it logs in `docs/lab/PROTOCOL_DEVIATIONS.md`. The last three commands overwrite files in `artifacts/` and `reports/`. A full re-run on 23 Dec 2026 gave the same trained models and the same metrics as the committed ones.
 
 The data recipe and SHA-256 of every generated file are in [`data/SOURCES.md`](data/SOURCES.md). Trained models (`artifacts/models/`) and all metrics (`artifacts/*.json`) are committed.
 
